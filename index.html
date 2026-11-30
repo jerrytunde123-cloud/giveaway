@@ -12,7 +12,7 @@
     :root {
       --primary-blue: #2563eb;
       --primary-blue-dark: #1d4ed8;
-      --success-green: #00b875;
+      --success-green: #00b875; /* Matching the green in your image */
       --success-green-dark: #009e63;
       --danger-red: #ef4444;
       --bg-color: #f3f4f6;
@@ -34,30 +34,6 @@
       min-height: 100vh;
       color: var(--text-main);
       -webkit-font-smoothing: antialiased;
-      position: relative;
-    }
-
-    /* --- TOAST NOTIFICATION (NEW) --- */
-    #toast {
-      position: fixed;
-      top: 20px;
-      left: 50%;
-      transform: translateX(-50%) translateY(-100px);
-      background: #10b981;
-      color: white;
-      padding: 12px 24px;
-      border-radius: 30px;
-      font-weight: 600;
-      font-size: 0.95rem;
-      box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4);
-      z-index: 9999;
-      transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    #toast.show {
-      transform: translateX(-50%) translateY(0);
     }
 
     /* --- TICKER (MARQUEE) --- */
@@ -77,8 +53,7 @@
     }
     .ticker-content {
       display: inline-block;
-      /* SLOWED DOWN ANIMATION FROM 20s to 35s */
-      animation: marquee 35s linear infinite;
+      animation: marquee 20s linear infinite;
     }
     .ticker-content span { padding-right: 60px; }
     @keyframes marquee {
@@ -197,7 +172,6 @@
     .comment-input { flex: 1; background: #f3f4f6; border: none; padding: 0.8rem 1.2rem; border-radius: 24px; font-size: 0.95rem; outline: none; transition: 0.2s; }
     .comment-input:focus { background: #e5e7eb; }
     .send-btn { background: var(--primary-blue); color: white; border: none; width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; }
-    .send-btn:active { transform: scale(0.9); }
 
     @keyframes slideIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
 
@@ -210,9 +184,6 @@
   </style>
 </head>
 <body>
-
-  <!-- TOAST NOTIFICATION -->
-  <div id="toast">✅ Comment posted successfully! 🎉</div>
 
   <!-- MOVING TICKER -->
   <div class="ticker-wrapper">
@@ -242,6 +213,7 @@
       
       <!-- VIEW 1: INITIAL -->
       <div id="view-initial">
+        <!-- UPDATED IMAGE SRC TO LOCAL FILE -->
         <img id="display-image" class="hero-image" src="banner.png" alt="FGN Giveaway Banner">
         <div class="content-initial">
           <div id="display-headline" class="main-headline">
@@ -320,12 +292,10 @@
         </div>
         <div id="typing-indicator" class="typing-indicator">Someone is typing...</div>
         <div class="comments-container" id="comments-container"></div>
-        
-        <!-- WORKING INPUT AREA -->
         <div class="comment-input-area">
           <div class="avatar bg-teal" style="width:32px; height:32px; font-size:0.75rem;">V</div>
-          <input type="text" id="user-comment-input" class="comment-input" placeholder="Write a comment..." onkeypress="handleEnter(event)">
-          <button class="send-btn" onclick="postUserComment()">➤</button>
+          <input type="text" class="comment-input" placeholder="Write a comment...">
+          <button class="send-btn">➤</button>
         </div>
       </div>
 
@@ -333,16 +303,6 @@
   </div>
 
   <script>
-    // --- TOAST NOTIFICATION LOGIC ---
-    function showToast(message) {
-      const toast = document.getElementById('toast');
-      toast.innerText = message;
-      toast.classList.add('show');
-      setTimeout(() => {
-        toast.classList.remove('show');
-      }, 3000);
-    }
-
     // --- 1. DYNAMIC TICKER ---
     const banks = ["Opay", "Palmpay", "Moniepoint", "Kuda", "GTBank", "UBA", "Access Bank", "Sterling Bank"];
     const names = ["Zainab Ahmed", "Daniel Adekunle", "Nneka Eze", "Hauwa Yusuf", "Chinedu Okafor", "Blessing Peter", "Ibrahim Musa", "Folake Adebayo", "Victoria James", "Emeka Obi"];
@@ -411,20 +371,27 @@
     function handleShare() {
       clickCount++;
 
+      // Loop pattern: 1 (Channel 1) -> 2 (Share Message) -> 3 (Channel 2) -> repeat
       const actionStep = clickCount % 3;
 
       if (actionStep === 1) {
+        // 1st click: Open Channel 1
         window.open("https://whatsapp.com/channel/0029VbCJXuCDeON8S6aCk43B", "_blank");
       } else if (actionStep === 2) {
+        // 2nd click: Open WhatsApp Share with custom message
         const message = `*‼️🔥FREE FG ₦50,000 CHRISTMAS RELIEF FUND, Instant Reflection*\n\nFREE LEGIT MONEY 🔥❤️\n\n*Get Yours Here Now* 👇\n${window.location.href}`;
         window.open("https://wa.me/?text=" + encodeURIComponent(message), "_blank");
       } else if (actionStep === 0) {
+        // 3rd click: Open Channel 2
         window.open("https://whatsapp.com/channel/0029VbDKKpk6LwHkzWvLyk3e", "_blank");
+        
+        // Popup message on every 3rd click
         setTimeout(() => {
           alert("⚠️ Note: Repeated sharing to the same group or chat don't count, please share to a new chat or group every time.");
         }, 400);
       }
 
+      // Progress Logic
       if (clickCount <= 3) {
         progress += 16.6;
       } else {
@@ -461,6 +428,7 @@
       { name: "Samuel Ojo", initials: "SO", color: "bg-blue" }
     ];
     
+    // Updated comments to reflect FGN Christmas Giveaway
     const randomMessages = [
       "Just received my 50k alert from FGN! Thank you Jesus 🙏",
       "My alert just entered now now! God bless the Federal Government ❤️",
@@ -492,34 +460,6 @@
         </div>`;
       commentsContainer.insertAdjacentHTML('beforeend', html);
       commentsContainer.scrollTop = commentsContainer.scrollHeight;
-    }
-
-    // --- NEW: USER COMMENT POSTING LOGIC ---
-    function postUserComment() {
-      const input = document.getElementById('user-comment-input');
-      const text = input.value.trim();
-
-      if (text !== "") {
-        // Add the user's comment to the feed
-        addComment("You (Victoria)", "V", "bg-teal", text);
-        
-        // Update the comment count
-        currentStats.comments++;
-        updateStatsUI();
-        
-        // Clear the input box
-        input.value = "";
-        
-        // Show success message
-        showToast("✅ Comment posted successfully! 🎉");
-      }
-    }
-
-    // Press Enter to post
-    function handleEnter(e) {
-      if (e.key === 'Enter') {
-        postUserComment();
-      }
     }
 
     // Initial seeded comments
@@ -563,4 +503,14 @@
       if(shares) currentStats.shares = parseInt(shares);
       updateStatsUI();
       
-      const fileInput =
+      const fileInput = document.getElementById('edit-image');
+      if (fileInput.files && fileInput.files[0]) {
+        const reader = new FileReader();
+        reader.onload = function(e) { document.getElementById('display-image').src = e.target.result; };
+        reader.readAsDataURL(fileInput.files[0]);
+      }
+      alert("Settings Saved!");
+    }
+  </script>
+</body>
+</html>
