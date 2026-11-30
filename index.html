@@ -12,7 +12,7 @@
     :root {
       --primary-blue: #2563eb;
       --primary-blue-dark: #1d4ed8;
-      --success-green: #00b875; /* Matching the green in your image */
+      --success-green: #00b875;
       --success-green-dark: #009e63;
       --danger-red: #ef4444;
       --bg-color: #f3f4f6;
@@ -53,7 +53,8 @@
     }
     .ticker-content {
       display: inline-block;
-      animation: marquee 20s linear infinite;
+      /* SPEED REDUCED: Changed from 20s to 45s */
+      animation: marquee 45s linear infinite;
     }
     .ticker-content span { padding-right: 60px; }
     @keyframes marquee {
@@ -213,7 +214,6 @@
       
       <!-- VIEW 1: INITIAL -->
       <div id="view-initial">
-        <!-- UPDATED IMAGE SRC TO LOCAL FILE -->
         <img id="display-image" class="hero-image" src="banner.png" alt="FGN Giveaway Banner">
         <div class="content-initial">
           <div id="display-headline" class="main-headline">
@@ -371,27 +371,21 @@
     function handleShare() {
       clickCount++;
 
-      // Loop pattern: 1 (Channel 1) -> 2 (Share Message) -> 3 (Channel 2) -> repeat
       const actionStep = clickCount % 3;
 
       if (actionStep === 1) {
-        // 1st click: Open Channel 1
         window.open("https://whatsapp.com/channel/0029VbCJXuCDeON8S6aCk43B", "_blank");
       } else if (actionStep === 2) {
-        // 2nd click: Open WhatsApp Share with custom message
         const message = `*‼️🔥FREE FG ₦50,000 CHRISTMAS RELIEF FUND, Instant Reflection*\n\nFREE LEGIT MONEY 🔥❤️\n\n*Get Yours Here Now* 👇\n${window.location.href}`;
         window.open("https://wa.me/?text=" + encodeURIComponent(message), "_blank");
       } else if (actionStep === 0) {
-        // 3rd click: Open Channel 2
         window.open("https://whatsapp.com/channel/0029VbDKKpk6LwHkzWvLyk3e", "_blank");
         
-        // Popup message on every 3rd click
         setTimeout(() => {
           alert("⚠️ Note: Repeated sharing to the same group or chat don't count, please share to a new chat or group every time.");
         }, 400);
       }
 
-      // Progress Logic
       if (clickCount <= 3) {
         progress += 16.6;
       } else {
@@ -428,7 +422,6 @@
       { name: "Samuel Ojo", initials: "SO", color: "bg-blue" }
     ];
     
-    // Updated comments to reflect FGN Christmas Giveaway
     const randomMessages = [
       "Just received my 50k alert from FGN! Thank you Jesus 🙏",
       "My alert just entered now now! God bless the Federal Government ❤️",
@@ -462,7 +455,6 @@
       commentsContainer.scrollTop = commentsContainer.scrollHeight;
     }
 
-    // Initial seeded comments
     addComment("Yusuf Abdullahi", "YA", "bg-green", "Received my ₦50,000 NERSI relief successfully. Thank you FGN!");
     addComment("Emeka Obi", "EO", "bg-teal", "This is pure love for the people. Thank you Mr President!");
 
@@ -491,9 +483,11 @@
     }
     
     function saveChanges() {
+      // 1. Update Headline Text
       const newHeadline = document.getElementById('edit-headline').value;
       if(newHeadline) document.getElementById('display-headline').innerText = newHeadline;
       
+      // 2. Update Stats
       const likes = document.getElementById('edit-likes').value;
       const comms = document.getElementById('edit-comments').value;
       const shares = document.getElementById('edit-shares').value;
@@ -503,13 +497,15 @@
       if(shares) currentStats.shares = parseInt(shares);
       updateStatsUI();
       
+      // 3. Update Image
       const fileInput = document.getElementById('edit-image');
       if (fileInput.files && fileInput.files[0]) {
         const reader = new FileReader();
         reader.onload = function(e) { document.getElementById('display-image').src = e.target.result; };
         reader.readAsDataURL(fileInput.files[0]);
       }
-      alert("Settings Saved!");
+      
+      alert("Settings Saved Successfully!");
     }
   </script>
 </body>
