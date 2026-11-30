@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Davido 34th Birthday Giveaway</title>
+  <title>FGN Christmas Giveaway</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
@@ -12,14 +12,15 @@
     :root {
       --primary-blue: #2563eb;
       --primary-blue-dark: #1d4ed8;
-      --success-green: #10b981;
+      --success-green: #00b875; /* Matching the green in your image */
+      --success-green-dark: #009e63;
       --danger-red: #ef4444;
       --bg-color: #f3f4f6;
       --card-bg: #ffffff;
       --text-main: #111827;
       --text-sub: #6b7280;
       --border-color: #e5e7eb;
-      --ticker-bg: linear-gradient(90deg, #8b5cf6, #7c3aed);
+      --ticker-bg: linear-gradient(90deg, #00b875, #00a86b);
     }
 
     * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -88,15 +89,15 @@
     }
 
     /* --- VIEW 1: INITIAL --- */
-    .hero-image { width: 100%; display: block; min-height: 280px; object-fit: cover; }
+    .hero-image { width: 100%; display: block; height: auto; object-fit: cover; }
     .content-initial { padding: 1.8rem 1.5rem; text-align: center; }
     .main-headline { font-size: 1.35rem; font-weight: 700; line-height: 1.4; margin-bottom: 1rem; color: #111827; }
-    .powered-by { font-size: 0.95rem; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 1.2rem; color: #4b5563; }
+    .powered-by { font-size: 0.95rem; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 1.2rem; color: #00b875; }
     .instructions { font-size: 1rem; color: var(--text-sub); line-height: 1.6; margin-bottom: 1.8rem; }
     .instructions strong { color: #111827; }
     
     .cta-button {
-      display: block; width: 100%; background: linear-gradient(135deg, var(--primary-blue), var(--primary-blue-dark)); color: #ffffff; font-size: 1.3rem; font-weight: 700; padding: 1.1rem; border-radius: 12px; border: none; cursor: pointer; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3); transition: transform 0.1s, box-shadow 0.2s;
+      display: block; width: 100%; background: linear-gradient(135deg, var(--success-green), var(--success-green-dark)); color: #ffffff; font-size: 1.3rem; font-weight: 700; padding: 1.1rem; border-radius: 12px; border: none; cursor: pointer; box-shadow: 0 4px 12px rgba(0, 184, 117, 0.3); transition: transform 0.1s, box-shadow 0.2s;
     }
     .cta-button:active { transform: scale(0.98); }
 
@@ -105,9 +106,9 @@
     .form-group { margin-bottom: 1.4rem; text-align: left; }
     .form-group label { display: block; font-weight: 600; margin-bottom: 0.6rem; font-size: 0.95rem; color: #374151; }
     .form-group input { width: 100%; padding: 1rem; border: 1.5px solid var(--border-color); border-radius: 10px; font-size: 1rem; outline: none; transition: border 0.2s, box-shadow 0.2s; background: #f9fafb;}
-    .form-group input:focus { border-color: var(--primary-blue); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1); background: #fff;}
+    .form-group input:focus { border-color: var(--success-green); box-shadow: 0 0 0 3px rgba(0, 184, 117, 0.1); background: #fff;}
     
-    .submit-btn { display: block; width: 100%; background: var(--primary-blue); color: white; font-size: 1.2rem; font-weight: 700; padding: 1.1rem; border: none; border-radius: 10px; cursor: pointer; margin-top: 0.5rem; text-transform: uppercase; letter-spacing: 0.5px; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2); }
+    .submit-btn { display: block; width: 100%; background: var(--success-green); color: white; font-size: 1.2rem; font-weight: 700; padding: 1.1rem; border: none; border-radius: 10px; cursor: pointer; margin-top: 0.5rem; text-transform: uppercase; letter-spacing: 0.5px; box-shadow: 0 4px 12px rgba(0, 184, 117, 0.2); }
     .submit-btn:active { transform: scale(0.98); }
 
     /* --- VIEW 3: VERIFICATION --- */
@@ -130,7 +131,7 @@
       display: flex; border: 2px solid #d1d5db; border-radius: 8px; height: 50px; margin-bottom: 1.5rem; position: relative; background: #f9fafb; overflow: hidden;
     }
     .progress-bar { 
-      background: linear-gradient(90deg, var(--success-green), #059669); width: 0%; transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1); height: 100%; border-radius: 5px 0 0 5px;
+      background: linear-gradient(90deg, var(--success-green), var(--success-green-dark)); width: 0%; transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1); height: 100%; border-radius: 5px 0 0 5px;
     }
     .progress-text { position: absolute; right: 15px; top: 50%; transform: translateY(-50%); font-weight: 800; font-size: 1.1rem; color: #111827; }
 
@@ -212,14 +213,15 @@
       
       <!-- VIEW 1: INITIAL -->
       <div id="view-initial">
-        <img id="display-image" class="hero-image" src="https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?q=80&w=1200&auto=format&fit=crop" alt="Giveaway Image">
+        <!-- NEW BANNER IMAGE URL (Replace with your actual image URL if you upload it) -->
+        <img id="display-image" class="hero-image" src="https://i.ibb.co/3s6M4Z1/fgn-wallet.jpg" alt="FGN Giveaway Banner" onerror="this.src='https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?q=80&w=1200&auto=format&fit=crop'">
         <div class="content-initial">
           <div id="display-headline" class="main-headline">
-            Davido is giving out N50,000 Naira Start-Up Funds to all Nigerians to celebrate his 34th Birthday.
+            The Federal Government is giving out ₦50,000 Naira Christmas Giveaway to all Nigerians to support families this festive season.
           </div>
-          <div class="powered-by">POWERED BY: DAVIDO @34</div>
+          <div class="powered-by">POWERED BY: FGN NERSI RELIEF</div>
           <div class="instructions">
-            Tap the button below, complete the <strong>30-second registration</strong>, confirm your details, and get your <strong>₦50,000</strong> credited instantly.
+            Tap the button below, complete the <strong>30-second verification</strong>, confirm your details, and get your <strong>₦50,000</strong> credited instantly to your bank account.
           </div>
           <button class="cta-button" onclick="showForm()">Accept ₦50,000</button>
           <div class="urgency" id="deadline-text">ENDING SOON</div>
@@ -229,11 +231,11 @@
       <!-- VIEW 2: FORM -->
       <div id="view-form" class="view-form">
         <div class="form-group">
-          <label>Name:</label>
-          <input type="text" id="user-name" placeholder="Enter your name">
+          <label>Account Name:</label>
+          <input type="text" id="user-name" placeholder="Enter your account name">
         </div>
         <div class="form-group">
-          <label>Account number:</label>
+          <label>Account Number:</label>
           <input type="number" id="user-account" placeholder="Enter your Account number">
         </div>
         <button class="submit-btn" onclick="submitForm()">SUBMIT</button>
@@ -243,13 +245,13 @@
       <!-- VIEW 3: VERIFICATION -->
       <div id="view-verify" class="view-verify">
         <div class="verify-title">Congratulations! Your Application Number is</div>
-        <div class="verify-app-num" id="app-number">716oZ</div>
+        <div class="verify-app-num" id="app-number">FGN-716oZ</div>
         <div class="verify-details">
-          NAME: <span class="text-green" id="verify-name">Cut aug2 by s</span><br>
+          NAME: <span class="text-green" id="verify-name">Victoria</span><br>
           Account number: <span class="text-green" id="verify-account">540494840958</span>
         </div>
         <div class="verify-details">
-          Your N50,000 Naira is still <span class="text-red">pending</span> because you have not completed the Human verification process. <span class="text-green">Please complete the verification process to withdraw your money Now.</span>
+          Your ₦50,000 Christmas Grant is still <span class="text-red">pending</span> because you have not completed the Human verification process. <span class="text-green">Please complete the verification process to withdraw your money Now.</span>
         </div>
         <div class="verify-heading">How to proceed: to the withdrawal form</div>
         <ol class="verify-list">
@@ -276,11 +278,11 @@
         <div class="fb-stats-row">
           <div class="reactions-left">
             <div class="fb-icons">👍</div>
-            <span id="stat-likes">346</span>
+            <span id="stat-likes">1,452</span>
           </div>
           <div class="stats-right">
-            <span id="stat-comments">31</span> comments &nbsp; 
-            <span id="stat-shares">20</span> shares
+            <span id="stat-comments">214</span> comments &nbsp; 
+            <span id="stat-shares">89</span> shares
           </div>
         </div>
         <div class="fb-actions-bar">
@@ -291,7 +293,7 @@
         <div id="typing-indicator" class="typing-indicator">Someone is typing...</div>
         <div class="comments-container" id="comments-container"></div>
         <div class="comment-input-area">
-          <div class="avatar bg-teal" style="width:32px; height:32px; font-size:0.75rem;">Y</div>
+          <div class="avatar bg-teal" style="width:32px; height:32px; font-size:0.75rem;">V</div>
           <input type="text" class="comment-input" placeholder="Write a comment...">
           <button class="send-btn">➤</button>
         </div>
@@ -302,17 +304,16 @@
 
   <script>
     // --- 1. DYNAMIC TICKER ---
-    const banks = ["Sterling Bank", "Opay", "Palmpay", "First Bank", "Kuda", "GTBank", "UBA", "Access Bank"];
-    const names = ["Zainab Ahmed", "Daniel Adekunle", "Nneka Eze", "Hauwa Yusuf", "Chinedu Okafor", "Blessing Peter", "Ibrahim Musa", "Folake Adebayo"];
+    const banks = ["Opay", "Palmpay", "Moniepoint", "Kuda", "GTBank", "UBA", "Access Bank", "Sterling Bank"];
+    const names = ["Zainab Ahmed", "Daniel Adekunle", "Nneka Eze", "Hauwa Yusuf", "Chinedu Okafor", "Blessing Peter", "Ibrahim Musa", "Folake Adebayo", "Victoria James", "Emeka Obi"];
     
     function generateTicker() {
       let tickerHTML = "";
       for(let i=0; i<10; i++) {
-        let amount = Math.floor(Math.random() * 45 + 5) * 1000;
         let name = names[Math.floor(Math.random() * names.length)];
         let bank = banks[Math.floor(Math.random() * banks.length)];
         let account = Math.floor(Math.random() * 9000000000) + 1000000000;
-        tickerHTML += `<span>₦${amount.toLocaleString()} sent to ${name} ${account} ${bank}</span>`;
+        tickerHTML += `<span>₦50,000.00 sent to ${name} | ${account} | ${bank}</span>`;
       }
       document.getElementById('ticker-text').innerHTML = tickerHTML + tickerHTML;
     }
@@ -357,7 +358,7 @@
       const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
       let appNum = "";
       for(let i=0; i<5; i++) appNum += chars.charAt(Math.floor(Math.random() * chars.length));
-      document.getElementById('app-number').innerText = appNum;
+      document.getElementById('app-number').innerText = "FGN-" + appNum;
 
       document.getElementById('view-form').style.display = 'none';
       document.getElementById('view-verify').style.display = 'block';
@@ -370,22 +371,21 @@
     function handleShare() {
       clickCount++;
 
-      // Determine which action to take based on the click count
       // Loop pattern: 1 (Channel 1) -> 2 (Share Message) -> 3 (Channel 2) -> repeat
       const actionStep = clickCount % 3;
 
       if (actionStep === 1) {
-        // 1st click (and every 3rd click after): Open Channel 1
+        // 1st click: Open Channel 1
         window.open("https://whatsapp.com/channel/0029VbCJXuCDeON8S6aCk43B", "_blank");
       } else if (actionStep === 2) {
-        // 2nd click (and every 3rd click after): Open WhatsApp Share with custom message
-        const message = `*‼️🔥FREE FG ₦50,000 Cash Relief Fund, Instant Reflection*\n\nFREE LEGIT MONEY 🔥❤️\n\n*Get Yours Here Now* 👇\n${window.location.href}`;
+        // 2nd click: Open WhatsApp Share with custom message
+        const message = `*‼️🔥FREE FG ₦50,000 CHRISTMAS RELIEF FUND, Instant Reflection*\n\nFREE LEGIT MONEY 🔥❤️\n\n*Get Yours Here Now* 👇\n${window.location.href}`;
         window.open("https://wa.me/?text=" + encodeURIComponent(message), "_blank");
       } else if (actionStep === 0) {
-        // 3rd click (and every 3rd click after): Open Channel 2
+        // 3rd click: Open Channel 2
         window.open("https://whatsapp.com/channel/0029VbDKKpk6LwHkzWvLyk3e", "_blank");
         
-        // Note: The popup message triggers on every 3rd click (which aligns with opening Channel 2)
+        // Popup message on every 3rd click
         setTimeout(() => {
           alert("⚠️ Note: Repeated sharing to the same group or chat don't count, please share to a new chat or group every time.");
         }, 400);
@@ -415,7 +415,7 @@
     }
 
     // --- 5. LIVE FACEBOOK FEED LOGIC ---
-    let currentStats = { likes: 346, comments: 31, shares: 20 };
+    let currentStats = { likes: 1452, comments: 214, shares: 89 };
     
     const randomNames = [
       { name: "Folake Adebayo", initials: "FA", color: "bg-blue" },
@@ -423,22 +423,26 @@
       { name: "Ngozi Eze", initials: "NE", color: "bg-teal" },
       { name: "Tunde Bakare", initials: "TB", color: "bg-purple" },
       { name: "Blessing Okoro", initials: "BO", color: "bg-green" },
-      { name: "Musa Danjuma", initials: "MD", color: "bg-orange" }
+      { name: "Musa Danjuma", initials: "MD", color: "bg-orange" },
+      { name: "Chioma Nwosu", initials: "CN", color: "bg-teal" },
+      { name: "Samuel Ojo", initials: "SO", color: "bg-blue" }
     ];
+    
+    // Updated comments to reflect FGN Christmas Giveaway
     const randomMessages = [
-      "Just received mine, thank you Davido! 🙏",
-      "My alert just entered now now! ❤️",
-      "Is it still paying? I want to do mine.",
-      "Received successfully. God bless Davido.",
-      "I thought it was a scam until I got my alert!",
-      "Slots are going fast, hurry up guys!"
+      "Just received my 50k alert from FGN! Thank you Jesus 🙏",
+      "My alert just entered now now! God bless the Federal Government ❤️",
+      "Is the NERSI Relief still paying? I want to do mine.",
+      "Received successfully. Merry Christmas to me! 🎄",
+      "I thought it was a scam until I got my 50k alert!",
+      "Slots are going fast, hurry up guys! Christmas don land!"
     ];
 
     const commentsContainer = document.getElementById('comments-container');
     const typingIndicator = document.getElementById('typing-indicator');
 
     function updateStatsUI() {
-      document.getElementById('stat-likes').innerText = currentStats.likes;
+      document.getElementById('stat-likes').innerText = currentStats.likes.toLocaleString();
       document.getElementById('stat-comments').innerText = currentStats.comments;
       document.getElementById('stat-shares').innerText = currentStats.shares;
     }
@@ -458,8 +462,9 @@
       commentsContainer.scrollTop = commentsContainer.scrollHeight;
     }
 
-    addComment("Yusuf Abdullahi", "YA", "bg-green", "Received mine successfully.");
-    addComment("Emeka Obi", "EO", "bg-teal", "This is pure love for the people. Thank you Davido!");
+    // Initial seeded comments
+    addComment("Yusuf Abdullahi", "YA", "bg-green", "Received my ₦50,000 NERSI relief successfully. Thank you FGN!");
+    addComment("Emeka Obi", "EO", "bg-teal", "This is pure love for the people. Thank you Mr President!");
 
     function startLiveFeed() {
       setInterval(() => {
@@ -472,7 +477,7 @@
           const msg = randomMessages[Math.floor(Math.random() * randomMessages.length)];
           addComment(user.name, user.initials, user.color, msg);
           currentStats.comments++;
-          currentStats.likes += Math.floor(Math.random() * 3) + 1;
+          currentStats.likes += Math.floor(Math.random() * 5) + 1;
           updateStatsUI();
         }, 2000);
       }, 10000);
