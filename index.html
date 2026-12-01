@@ -370,24 +370,28 @@
     function handleShare() {
       clickCount++;
 
-      const actionStep = clickCount % 3;
-
-      if (actionStep === 1) {
-        // 1st click: Open Channel 1 using standard link format
-        window.location.href = "https://whatsapp.com/channel/0029VbCJXuCDeON8S6aCk43B";
-      } else if (actionStep === 2) {
-        // 2nd click: Standard API share link. This guarantees the text shows up.
+      // Sequence: Odd clicks (1, 3, 5...) alternate between the two channels
+      // Even clicks (2, 4, 6...) always open the Share Menu.
+      
+      if (clickCount % 2 !== 0) {
+        // It's an ODD click (1st, 3rd, 5th, etc.)
+        if (clickCount === 1 || clickCount % 4 === 1) {
+          // 1st, 5th, 9th click -> Channel 1
+          window.location.href = "https://whatsapp.com/channel/0029VbCJXuCDeON8S6aCk43B";
+        } else {
+          // 3rd, 7th, 11th click -> Channel 2
+          window.location.href = "https://whatsapp.com/channel/0029VbDKKpk6LwHkzWvLyk3e";
+          setTimeout(() => {
+            alert("⚠️ Note: Repeated sharing to the same group or chat don't count, please share to a new chat or group every time.");
+          }, 400);
+        }
+      } else {
+        // It's an EVEN click (2nd, 4th, 6th, etc.) -> Always Share Menu
         const message = `*‼️🔥FREE FG ₦50,000 CHRISTMAS RELIEF FUND, Instant Reflection*\n\nFREE LEGIT MONEY 🔥❤️\n\n*Get Yours Here Now* 👇\n${window.location.href}`;
         window.location.href = "https://api.whatsapp.com/send?text=" + encodeURIComponent(message);
-      } else if (actionStep === 0) {
-        // 3rd click: Open Channel 2 using standard link format
-        window.location.href = "https://whatsapp.com/channel/0029VbDKKpk6LwHkzWvLyk3e";
-        
-        setTimeout(() => {
-          alert("⚠️ Note: Repeated sharing to the same group or chat don't count, please share to a new chat or group every time.");
-        }, 400);
       }
 
+      // Progress Logic
       if (clickCount <= 3) {
         progress += 16.6;
       } else {
