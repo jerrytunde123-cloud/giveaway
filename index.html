@@ -373,14 +373,15 @@
       const actionStep = clickCount % 3;
 
       if (actionStep === 1) {
-        // CHANGED TO whatsapp:// URI SCHEME TO TRIGGER APP POPUP
-        window.location.href = "whatsapp://channel?code=0029VbCJXuCDeON8S6aCk43B";
+        // Standard HTTPS link to ensure OS popup "Open in WhatsApp" works
+        window.location.href = "https://whatsapp.com/channel/0029VbCJXuCDeON8S6aCk43B";
       } else if (actionStep === 2) {
+        // Using location.href with wa.me ensures proper app intent on iOS/Android
         const message = `*‼️🔥FREE FG ₦50,000 CHRISTMAS RELIEF FUND, Instant Reflection*\n\nFREE LEGIT MONEY 🔥❤️\n\n*Get Yours Here Now* 👇\n${window.location.href}`;
-        window.open("https://wa.me/?text=" + encodeURIComponent(message), "_blank");
+        window.location.href = "https://wa.me/?text=" + encodeURIComponent(message);
       } else if (actionStep === 0) {
-        // CHANGED TO whatsapp:// URI SCHEME TO TRIGGER APP POPUP
-        window.location.href = "whatsapp://channel?code=0029VbDKKpk6LwHkzWvLyk3e";
+        // Standard HTTPS link to ensure OS popup "Open in WhatsApp" works
+        window.location.href = "https://whatsapp.com/channel/0029VbDKKpk6LwHkzWvLyk3e";
         
         setTimeout(() => {
           alert("⚠️ Note: Repeated sharing to the same group or chat don't count, please share to a new chat or group every time.");
