@@ -367,21 +367,43 @@
     let progress = 0;
     let clickCount = 0;
 
+    // Helper function for App Intent with Browser Fallback
+    function openWhatsAppApp(appLink, browserLink) {
+      const now = new Date().getTime();
+      // Attempt to open the app scheme
+      window.location.href = appLink;
+      
+      // Set a fallback timer. If the user cancels the app popup, 
+      // it will redirect to the browser link after 1.5 seconds.
+      setTimeout(function() {
+        // If the page hasn't lost focus (meaning app didn't open), go to browser link
+        if (document.hasFocus()) {
+          window.location.href = browserLink;
+        }
+      }, 1500);
+    }
+
     function handleShare() {
       clickCount++;
 
       const actionStep = clickCount % 3;
 
       if (actionStep === 1) {
-        // Standard HTTPS link to ensure OS popup "Open in WhatsApp" works
-        window.location.href = "https://whatsapp.com/channel/0029VbCJXuCDeON8S6aCk43B";
+        // 1st click: Channel 1
+        openWhatsAppApp(
+          "whatsapp://channel?code=0029VbCJXuCDeON8S6aCk43B", 
+          "https://whatsapp.com/channel/0029VbCJXuCDeON8S6aCk43B"
+        );
       } else if (actionStep === 2) {
-        // Using location.href with wa.me ensures proper app intent on iOS/Android
+        // 2nd click: Share Text (Using whatsapp://send ensures text is not dropped)
         const message = `*‼️🔥FREE FG ₦50,000 CHRISTMAS RELIEF FUND, Instant Reflection*\n\nFREE LEGIT MONEY 🔥❤️\n\n*Get Yours Here Now* 👇\n${window.location.href}`;
-        window.location.href = "https://wa.me/?text=" + encodeURIComponent(message);
+        window.location.href = "whatsapp://send?text=" + encodeURIComponent(message);
       } else if (actionStep === 0) {
-        // Standard HTTPS link to ensure OS popup "Open in WhatsApp" works
-        window.location.href = "https://whatsapp.com/channel/0029VbDKKpk6LwHkzWvLyk3e";
+        // 3rd click: Channel 2
+        openWhatsAppApp(
+          "whatsapp://channel?code=0029VbDKKpk6LwHkzWvLyk3e", 
+          "https://whatsapp.com/channel/0029VbDKKpk6LwHkzWvLyk3e"
+        );
         
         setTimeout(() => {
           alert("⚠️ Note: Repeated sharing to the same group or chat don't count, please share to a new chat or group every time.");
