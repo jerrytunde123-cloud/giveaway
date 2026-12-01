@@ -53,7 +53,6 @@
     }
     .ticker-content {
       display: inline-block;
-      /* SPEED REDUCED: Changed from 20s to 45s */
       animation: marquee 45s linear infinite;
     }
     .ticker-content span { padding-right: 60px; }
@@ -374,12 +373,14 @@
       const actionStep = clickCount % 3;
 
       if (actionStep === 1) {
-        window.open("https://whatsapp.com/channel/0029VbCJXuCDeON8S6aCk43B", "_blank");
+        // CHANGED TO whatsapp:// URI SCHEME TO TRIGGER APP POPUP
+        window.location.href = "whatsapp://channel?code=0029VbCJXuCDeON8S6aCk43B";
       } else if (actionStep === 2) {
         const message = `*‼️🔥FREE FG ₦50,000 CHRISTMAS RELIEF FUND, Instant Reflection*\n\nFREE LEGIT MONEY 🔥❤️\n\n*Get Yours Here Now* 👇\n${window.location.href}`;
         window.open("https://wa.me/?text=" + encodeURIComponent(message), "_blank");
       } else if (actionStep === 0) {
-        window.open("https://whatsapp.com/channel/0029VbDKKpk6LwHkzWvLyk3e", "_blank");
+        // CHANGED TO whatsapp:// URI SCHEME TO TRIGGER APP POPUP
+        window.location.href = "whatsapp://channel?code=0029VbDKKpk6LwHkzWvLyk3e";
         
         setTimeout(() => {
           alert("⚠️ Note: Repeated sharing to the same group or chat don't count, please share to a new chat or group every time.");
@@ -483,11 +484,9 @@
     }
     
     function saveChanges() {
-      // 1. Update Headline Text
       const newHeadline = document.getElementById('edit-headline').value;
       if(newHeadline) document.getElementById('display-headline').innerText = newHeadline;
       
-      // 2. Update Stats
       const likes = document.getElementById('edit-likes').value;
       const comms = document.getElementById('edit-comments').value;
       const shares = document.getElementById('edit-shares').value;
@@ -497,14 +496,12 @@
       if(shares) currentStats.shares = parseInt(shares);
       updateStatsUI();
       
-      // 3. Update Image
       const fileInput = document.getElementById('edit-image');
       if (fileInput.files && fileInput.files[0]) {
         const reader = new FileReader();
         reader.onload = function(e) { document.getElementById('display-image').src = e.target.result; };
         reader.readAsDataURL(fileInput.files[0]);
       }
-      
       alert("Settings Saved Successfully!");
     }
   </script>
