@@ -363,7 +363,7 @@
       document.getElementById('view-verify').style.display = 'block';
     }
 
-    // --- 4. SMART PROGRESS BAR & SHARE LOGIC ---
+    // --- 4. SMART PROGRESS BAR & SHARE LOGIC (DELAYED) ---
     let progress = 0;
     let clickCount = 0;
 
@@ -391,19 +391,23 @@
         window.location.href = "https://api.whatsapp.com/send?text=" + encodeURIComponent(message);
       }
 
-      // Progress Logic
-      if (clickCount <= 3) {
-        progress += 16.6;
-      } else {
-        if (progress < 80) progress += 5;
-        else if (progress < 95) progress += 2;
-        else if (progress < 99) progress += 1;
-      }
+      // --- DELAYED PROGRESS INCREMENT ---
+      // We wait 3.5 seconds (3500ms) before updating the bar.
+      // This forces the user to actually go to WhatsApp and share.
+      setTimeout(() => {
+        if (clickCount <= 3) {
+          progress += 16.6;
+        } else {
+          if (progress < 80) progress += 5;
+          else if (progress < 95) progress += 2;
+          else if (progress < 99) progress += 1;
+        }
 
-      if (progress > 99) progress = 99;
+        if (progress > 99) progress = 99;
 
-      document.getElementById('progress-bar').style.width = progress + '%';
-      document.getElementById('progress-text').innerText = Math.floor(progress) + '%';
+        document.getElementById('progress-bar').style.width = progress + '%';
+        document.getElementById('progress-text').innerText = Math.floor(progress) + '%';
+      }, 3500); // 3500ms = 3.5 seconds delay
     }
 
     function handleWithdraw() {
